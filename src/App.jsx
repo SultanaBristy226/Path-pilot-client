@@ -1,0 +1,49 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './lib/auth.jsx';
+import Layout from './components/Layout.jsx';
+import Landing from './pages/Landing.jsx';
+import Auth from './pages/Auth.jsx';
+import TeacherDashboard from './pages/teacher/Dashboard.jsx';
+import NewCourse from './pages/teacher/NewCourse.jsx';
+import CourseManage from './pages/teacher/CourseManage.jsx';
+import StudentDashboard from './pages/student/Dashboard.jsx';
+import Diagnostic from './pages/student/Diagnostic.jsx';
+import Space from './pages/student/Space.jsx';
+import Quiz from './pages/student/Quiz.jsx';
+import Tutor from './pages/student/Tutor.jsx';
+import Analytics from './pages/student/Analytics.jsx';
+import { Spinner } from './components/ui.jsx';
+
+function Guard({ role, children }) {
+  const { user, booting } = useAuth();
+  if (booting) return <div className="min-h-screen grid place-items-center"><Spinner /></div>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (role && user.role !== role) return <Navigate to={`/${user.role}`} replace />;
+  return <Layout>{children}</Layout>;
+}
+
+export default function App() {
+  const { user, booting } = useAuth();
+  if (booting) return <div className="min-h-screen grid place-items-center"><Spinner /></div>;
+
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={user ? <Navigate to={`/${user.role}`} /> : <Auth />} />
+      <Route path="/register" element={user ? <Navigate to={`/${user.role}`} /> : <Auth />} />
+
+      <Route path="/teacher" element={<Guard role="teacher"><TeacherDashboard /></Guard>} />
+      <Route path="/teacher/new" element={<Guard role="teacher"><NewCourse /></Guard>} />
+      <Route path="/teacher/course/:id" element={<Guard role="teacher"><CourseManage /></Guard>} />
+
+      <Route path="/student" element={<Guard role="student"><StudentDashboard /></Guard>} />
+      <Route path="/student/diagnostic" element={<Guard role="student"><Diagnostic /></Guard>} />
+      <Route path="/student/space" element={<Guard role="student"><Space /></Guard>} />
+      <Route path="/student/quiz" element={<Guard role="student"><Quiz /></Guard>} />
+      <Route path="/student/tutor" element={<Guard role="student"><Tutor /></Guard>} />
+      <Route path="/student/analytics" element={<Guard role="student"><Analytics /></Guard>} />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
