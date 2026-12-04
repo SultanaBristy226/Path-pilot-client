@@ -12,7 +12,9 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = window.document.documentElement;
+    // Prothome purono class remove koro
     root.classList.remove('light', 'dark');
+    // Notun class add koro
     root.classList.add(theme);
     localStorage.setItem('pp_theme', theme);
   }, [theme]);

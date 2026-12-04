@@ -1,7 +1,7 @@
 import { PYTHON_COURSE, TOPIC_KNOWLEDGE, MODULE_TEMPLATES, COURSE_MATERIALS, CODEPATH_PROBLEMS } from './content.js';
 import { DEPARTMENTS, BATCHES, STUDENTS, TEACHERS, COURSES, NOTICES, DEADLINES, LIVE_REQUESTS, LIBRARY_BOOKS, STUDY_GROUPS } from './university.js';
 
-const DB_KEY = 'pp_db_v2';
+const DB_KEY = 'pp_db_v3'; // Version change kora holo jate purono data conflict na kore
 const SESSION_KEY = 'pp_session';
 
 function seed() {
@@ -35,21 +35,49 @@ function seed() {
 }
 
 function load() {
-  try { return JSON.parse(localStorage.getItem(DB_KEY)) || (() => { const d = seed(); localStorage.setItem(DB_KEY, JSON.stringify(d)); return d; })(); }
-  catch { const d = seed(); localStorage.setItem(DB_KEY, JSON.stringify(d)); return d; }
+  try { 
+    return JSON.parse(localStorage.getItem(DB_KEY)) || (() => { const d = seed(); localStorage.setItem(DB_KEY, JSON.stringify(d)); return d; })(); 
+  } catch { 
+    const d = seed(); 
+    localStorage.setItem(DB_KEY, JSON.stringify(d)); 
+    return d; 
+  }
 }
+
 function save(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
 function uid() { return Math.random().toString(36).slice(2, 10); }
+
+// 🟢 EI DELAY FUNCTION TA ADD KORA HOLO JETA ERROR DICCHILO
 function delay(ms = 300) { return new Promise((r) => setTimeout(r, ms)); }
+
 function currentUser(db) { const id = localStorage.getItem(SESSION_KEY); return db.users.find((u) => u.id === id) || null; }
 function requireUser(db) { const u = currentUser(db); if (!u) throw new Error('Not authenticated'); return u; }
 
 // ============ AUTH ============
-export async function register({ name, email, password, role }) {
+export async function register({ name, email, studentId, password, role, department }) {
   await delay();
   const db = load();
-  if (db.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) throw new Error('Email already registered');
-  const user = { id: uid(), name, email, role, password, createdAt: Date.now() };
+  
+  if (role === 'student' && db.users.some((u) => u.studentId?.toLowerCase() === studentId?.toLowerCase())) {
+    throw new Error('Student ID already registered');
+  }
+  if (role === 'teacher' && db.users.some((u) => u.email?.toLowerCase() === email?.toLowerCase())) {
+    throw new Error('Email already registered');
+  }
+  
+  const user = { 
+    id: uid(), 
+    name, 
+    role, 
+    password, 
+    department: department || 'CSE',
+    semester: role === 'student' ? Math.floor(Math.random() * 4) + 1 : null,
+    createdAt: Date.now() 
+  };
+
+  if (role === 'student') user.studentId = studentId.toUpperCase();
+  if (role === 'teacher') user.email = email.toLowerCase();
+  
   db.users.push(user);
   save(db);
   localStorage.setItem(SESSION_KEY, user.id);
@@ -57,11 +85,19 @@ export async function register({ name, email, password, role }) {
   return { token: 'mock', user: safe };
 }
 
-export async function login({ email, password }) {
+export async function login({ identifier, password, role }) {
   await delay();
   const db = load();
-  const user = db.users.find((u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
-  if (!user) throw new Error('Invalid credentials');
+  const user = db.users.find((u) => {
+    if (u.role !== role) return false;
+    if (u.password !== password) return false;
+    if (role === 'student') return u.studentId?.toLowerCase() === identifier.toLowerCase();
+    if (role === 'teacher') return u.email?.toLowerCase() === identifier.toLowerCase();
+    return false;
+  });
+
+  if (!user) throw new Error(`Invalid ${role === 'student' ? 'Student ID' : 'Email'} or password`);
+  
   localStorage.setItem(SESSION_KEY, user.id);
   const { password: _p, ...safe } = user;
   return { token: 'mock', user: safe };
