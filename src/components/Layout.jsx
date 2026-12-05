@@ -3,7 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, BookOpen, Brain, MessageSquare, Users, BarChart3, PlusCircle,
   ChevronRight, ChevronDown, Sun, Moon, LogOut, Menu, X, ClipboardCheck, Network, Milestone, Code2,
-  Video, // Added Video icon
+  Video, Sparkles
 } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
 import { useTheme } from '../lib/theme.jsx';
@@ -25,11 +25,9 @@ const NAV = {
   teacher: [
     { to: '/teacher', label: 'Dashboard', icon: LayoutDashboard, end: true },
     { to: '/teacher/new', label: 'New Course', icon: PlusCircle },
-    { to: '/teacher/live-requests', label: 'Live Requests', icon: Video }, // Added Live Requests
+    { to: '/teacher/live-requests', label: 'Live Requests', icon: Video },
   ],
 };
-
-/* ---------- Profile dropdown (click name/avatar -> Logout) ---------- */
 
 function UserMenu({ variant, name, roleLabel, portal, initial, onLogout }) {
   const [open, setOpen] = useState(false);
@@ -112,8 +110,6 @@ function UserMenu({ variant, name, roleLabel, portal, initial, onLogout }) {
   );
 }
 
-/* ---------- Layout ---------- */
-
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
   const { theme, toggle } = useTheme();
@@ -132,7 +128,7 @@ export default function Layout({ children }) {
   useEffect(() => { setDrawer(false); }, [location.pathname]);
 
   const handleLogout = () => {
-    logout();                                   // pp_token + pp_session clear, user = null
+    logout();                                   
     navigate('/login', { replace: true });
   };
 
@@ -172,12 +168,10 @@ export default function Layout({ children }) {
 
   return (
     <div className="min-h-screen bg-[#F0F7FF] transition-colors duration-500 dark:bg-[#0F172A] lg:flex">
-      {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-[#BFDBFE]/60 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#1E293B]/60 lg:block">
         {sidebar}
       </aside>
 
-      {/* Mobile drawer */}
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setDrawer(false)} />
@@ -196,7 +190,6 @@ export default function Layout({ children }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top header */}
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between gap-4 border-b border-[#BFDBFE]/60 bg-white/70 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-[#0F172A]/70 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -208,11 +201,18 @@ export default function Layout({ children }) {
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <p className="truncate font-display text-base font-bold text-[#1E3A8A] dark:text-white sm:text-lg">
-                Welcome back, {firstName}!
+              <p className="truncate font-display text-base font-bold text-[#1E3A8A] dark:text-white sm:text-lg flex items-center gap-2">
+                Welcome back, {firstName}! 
+                {role === 'teacher' && (
+                  <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#2563EB]/10 px-2 py-0.5 text-[10px] font-extrabold text-[#2563EB] dark:bg-[#60A5FA]/10 dark:text-[#60A5FA]">
+                    <Sparkles className="h-3 w-3" /> Pro Educator
+                  </span>
+                )}
               </p>
               <p className="hidden truncate text-sm font-medium text-[#2563EB] dark:text-[#60A5FA] sm:block">
-                Continue your learning journey
+                {role === 'teacher' 
+                  ? 'Manage your classes, track progress, and inspire students.' 
+                  : 'Continue your learning journey'}
               </p>
             </div>
           </div>

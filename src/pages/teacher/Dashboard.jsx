@@ -10,14 +10,6 @@ import { api } from '../../lib/api.js';
 import { Button, ErrorBox, Empty } from '../../components/ui.jsx';
 import { useAuth } from '../../lib/auth.jsx';
 
-/* =====================================================================
-   SAMPLE DATA
-   Courses, modules and materials come from your API (api.listCourses).
-   Everything below is sample data so the layout is complete. Replace each
-   constant with a real endpoint when it is ready. Sections that use sample
-   data show a small "Sample" tag.
-   ===================================================================== */
-
 const SAMPLE_STUDENTS_TOTAL = 128;
 
 const ENGAGEMENT = {
@@ -65,10 +57,6 @@ const ACCENTS = [
   'from-[#6366F1] to-[#2563EB]',
   'from-emerald-500 to-[#2563EB]',
 ];
-
-/* =====================================================================
-   STYLES AND SMALL HELPERS
-   ===================================================================== */
 
 const STYLES = `
 @keyframes tp-rise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
@@ -140,7 +128,6 @@ function useCountUp(target, duration = 1100) {
   return v;
 }
 
-/** Mounts false, flips to true on the next frame, so width and offset transitions play. */
 function useMounted() {
   const [m, setM] = useState(false);
   useEffect(() => {
@@ -150,7 +137,6 @@ function useMounted() {
   return m;
 }
 
-/** Surface with a soft light that follows the cursor. */
 function Panel({ children, className = '', style }) {
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -193,10 +179,6 @@ function SectionTitle({ icon: Icon, children, sample, right }) {
   );
 }
 
-/* =====================================================================
-   STAT CARD
-   ===================================================================== */
-
 function StatCard({ label, value, icon: Icon, tone, sample, index }) {
   const n = useCountUp(value);
   return (
@@ -213,10 +195,6 @@ function StatCard({ label, value, icon: Icon, tone, sample, index }) {
     </Panel>
   );
 }
-
-/* =====================================================================
-   ENGAGEMENT CHART (SVG, draws itself, hover tooltip)
-   ===================================================================== */
 
 const CW = 640;
 const CH = 230;
@@ -317,10 +295,6 @@ function EngagementChart({ values, labels }) {
   );
 }
 
-/* =====================================================================
-   SMALL VISUALS
-   ===================================================================== */
-
 function Ring({ value, size = 44 }) {
   const mounted = useMounted();
   const r = (size - 6) / 2;
@@ -383,10 +357,6 @@ function Initials({ name }) {
   );
 }
 
-/* =====================================================================
-   COURSES
-   ===================================================================== */
-
 function CourseCard({ c, index, list }) {
   const mods = c.modules?.length || 0;
   const mats = c.materials?.length || 0;
@@ -442,10 +412,6 @@ function CourseSkeletons() {
   );
 }
 
-/* =====================================================================
-   PAGE
-   ===================================================================== */
-
 export default function TeacherDashboard() {
   const { user } = useAuth();
   const { data: courses, loading, error, refetch } = useAsync(() => api.listCourses(), []);
@@ -466,7 +432,6 @@ export default function TeacherDashboard() {
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
-  /* press "/" to jump to course search */
   useEffect(() => {
     const onKey = (e) => {
       const tag = document.activeElement?.tagName;
@@ -512,7 +477,6 @@ export default function TeacherDashboard() {
     <div className="space-y-6 pb-10">
       <style>{STYLES}</style>
 
-      {/* ============ HERO ============ */}
       <section className="tp-rise relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#2563EB] via-[#1E3A8A] to-[#0F172A] p-7 text-white shadow-[0_24px_60px_-18px_rgba(37,99,235,.5)] sm:p-10">
         <div className="tp-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="tp-float pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-[#60A5FA]/25 blur-3xl" aria-hidden="true" />
@@ -563,12 +527,10 @@ export default function TeacherDashboard() {
         </div>
       </section>
 
-      {/* ============ STATS ============ */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Overview">
         {stats.map((s, i) => <StatCard key={s.label} {...s} index={i} />)}
       </section>
 
-      {/* ============ ROW A: engagement + needs attention ============ */}
       <section className="grid gap-5 lg:grid-cols-3">
         <Panel className="tp-rise p-6 lg:col-span-2" style={delay(200)}>
           <SectionTitle
@@ -646,7 +608,6 @@ export default function TeacherDashboard() {
         </Panel>
       </section>
 
-      {/* ============ ROW B: mastery, insight + sessions, activity ============ */}
       <section className="grid gap-5 lg:grid-cols-3">
         <Panel className="tp-rise p-6" style={delay(300)}>
           <SectionTitle icon={Layers} sample>Class mastery</SectionTitle>
@@ -712,7 +673,6 @@ export default function TeacherDashboard() {
         </Panel>
       </section>
 
-      {/* ============ COURSES ============ */}
       <section ref={coursesRef} className="scroll-mt-24 pt-2">
         <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold text-[#1E3A8A] dark:text-white">
