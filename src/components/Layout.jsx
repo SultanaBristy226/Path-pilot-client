@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, BookOpen, Brain, MessageSquare, Users, BarChart3, PlusCircle,
   ChevronRight, ChevronDown, Sun, Moon, LogOut, Menu, X, ClipboardCheck, Network, Milestone, Code2,
+  Video, // Added Video icon
 } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
 import { useTheme } from '../lib/theme.jsx';
@@ -24,6 +25,7 @@ const NAV = {
   teacher: [
     { to: '/teacher', label: 'Dashboard', icon: LayoutDashboard, end: true },
     { to: '/teacher/new', label: 'New Course', icon: PlusCircle },
+    { to: '/teacher/live-requests', label: 'Live Requests', icon: Video }, // Added Live Requests
   ],
 };
 

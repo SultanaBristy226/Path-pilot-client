@@ -23,6 +23,7 @@ import Analytics from './pages/student/Analytics.jsx';
 import TeacherDashboard from './pages/teacher/Dashboard.jsx';
 import NewCourse from './pages/teacher/NewCourse.jsx';
 import CourseManage from './pages/teacher/CourseManage.jsx';
+import LiveRequests from './pages/teacher/LiveRequests.jsx'; // 👈 Added Live Requests Import
 
 // Role-based Route Guard
 function Guard({ role, children }) {
@@ -131,6 +132,12 @@ export default function App() {
       <Route
         path="/teacher/new"
         element={<Guard role="teacher"><NewCourse /></Guard>}
+      />
+
+      {/* 👇 Added Live Requests Route */}
+      <Route
+        path="/teacher/live-requests"
+        element={<Guard role="teacher"><LiveRequests /></Guard>}
       />
 
       <Route

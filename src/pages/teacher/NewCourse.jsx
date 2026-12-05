@@ -10,8 +10,6 @@ import { Button, Field, ErrorBox } from '../../components/ui.jsx';
 
 /* =====================================================================
    STYLES
-   Same visual language as TeacherDashboard: rise/float/shimmer/pulse,
-   plus a few page-specific effects (magnet glow, type-in, ticker).
    ===================================================================== */
 
 const STYLES = `
@@ -73,7 +71,7 @@ function prefersReducedMotion() {
 }
 
 /* =====================================================================
-   SHARED PRIMITIVES (mirrored from TeacherDashboard)
+   SHARED PRIMITIVES
    ===================================================================== */
 
 function Panel({ children, className = '', style }) {
@@ -161,7 +159,7 @@ const AUDIENCE = [
 const LENGTHS = [
   { id: 'short', label: 'Short', hint: '~4 modules', icon: Zap },
   { id: 'standard', label: 'Standard', hint: '~8 modules', icon: ListChecks },
-  { id: 'deep', label: 'Deep dive', hint: '~12 modules', icon: Gauge },
+  { id: 'deep', label: 'Deep', hint: '~12 modules', icon: Gauge },
 ];
 
 const PROMPT_IDEAS = [
@@ -181,7 +179,6 @@ const STEPS = [
    HOOKS
    ===================================================================== */
 
-/** Types out text character by character. */
 function useTypewriter(text, speed = 26, enabled = true) {
   const [out, setOut] = useState(prefersReducedMotion() ? text : '');
   useEffect(() => {
@@ -198,7 +195,6 @@ function useTypewriter(text, speed = 26, enabled = true) {
   return out;
 }
 
-/** Simulated generation progress that eases toward ~95% then waits. */
 function useGenerationProgress(active) {
   const [p, setP] = useState(0);
   useEffect(() => {
@@ -299,7 +295,7 @@ function IdeaChip({ text, onPick }) {
 
 function Toggle({ options, value, onChange, ariaLabel }) {
   return (
-    <div className="inline-flex rounded-xl bg-[#2563EB]/10 p-1" role="group" aria-label={ariaLabel}>
+    <div className="flex w-full rounded-xl bg-[#2563EB]/10 p-1" role="group" aria-label={ariaLabel}>
       {options.map((o) => {
         const Icon = o.icon;
         return (
@@ -308,14 +304,14 @@ function Toggle({ options, value, onChange, ariaLabel }) {
             type="button"
             aria-pressed={value === o.id}
             onClick={() => onChange(o.id)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+            className={`flex flex-1 items-center justify-center gap-1 rounded-lg px-1 py-2 text-[10px] font-bold transition-all sm:gap-1.5 sm:px-1.5 sm:text-[11px] ${
               value === o.id
                 ? 'bg-white text-[#1E3A8A] shadow-sm dark:bg-[#2563EB] dark:text-white'
                 : 'text-[#1E3A8A]/60 hover:text-[#2563EB] dark:text-[#BFDBFE]/60 dark:hover:text-white'
             }`}
           >
-            {Icon && <Icon className="h-3.5 w-3.5" />}
-            {o.label}
+            {Icon && <Icon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />}
+            <span className="truncate">{o.label}</span>
           </button>
         );
       })}
@@ -535,13 +531,13 @@ export default function NewCourse() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
+              <div className="min-w-0">
                 <p className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#1E3A8A]/60 dark:text-[#BFDBFE]/60">
                   <GraduationCap className="h-3.5 w-3.5" /> Audience
                 </p>
                 <Toggle options={AUDIENCE} value={audience} onChange={setAudience} ariaLabel="Audience" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#1E3A8A]/60 dark:text-[#BFDBFE]/60">
                   <Clock className="h-3.5 w-3.5" /> Length
                 </p>
