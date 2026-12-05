@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { 
   Brain, ArrowRight, BookOpen, Clock, PlayCircle, Target, Zap, 
-  TrendingUp, Sparkles, GraduationCap, Award, Calendar, BellRing, 
-  CheckCircle2, Video, FileText
+  TrendingUp, Sparkles, GraduationCap, Award, BellRing, Video
 } from 'lucide-react';
 import { useAsync } from '../../lib/useAsync.js';
 import { api } from '../../lib/api.js';
@@ -48,12 +47,13 @@ export default function StudentDashboard() {
             </p>
           </div>
           
-          <div className="shrink-0">
+          <div className="shrink-0 flex flex-wrap items-center gap-3">
             <Link to="/student/diagnostic">
               <Button className="group !bg-white !text-[#1E3A8A] !font-bold !border-0 shadow-lg rounded-xl px-5 py-2.5 h-auto text-sm hover:!bg-[#F0F7FF] hover:-translate-y-0.5 transition-all duration-300">
                 <Brain className="h-4 w-4 mr-2 group-hover:rotate-12 transition-transform" /> Diagnostic
               </Button>
             </Link>
+
           </div>
         </div>
       </div>
@@ -139,7 +139,7 @@ export default function StudentDashboard() {
             )}
           </Card>
 
-          {/* New Feature: Upcoming Classes / Notices */}
+          {/* Upcoming Classes / Notices */}
           <Card className="!bg-white/80 dark:!bg-[#1E293B]/80 backdrop-blur-xl border border-[#BFDBFE]/60 dark:border-white/10 shadow-sm rounded-[1.5rem] p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display font-bold text-base text-[#1E3A8A] dark:text-white flex items-center gap-2">
@@ -178,7 +178,7 @@ export default function StudentDashboard() {
           {courses.error && <ErrorBox error={courses.error} onRetry={courses.refetch} />}
           
           <div className="grid gap-4 sm:grid-cols-2">
-            {courses.data?.map((c, i) => (
+            {courses.data?.map((c) => (
               <Card key={c.id} className="group relative overflow-hidden !bg-white/80 dark:!bg-[#1E293B]/80 backdrop-blur-xl border border-[#BFDBFE]/60 dark:border-white/10 hover:border-[#2563EB]/50 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.3)] transition-all duration-300 rounded-[1.5rem] p-5 flex flex-col hover:-translate-y-1">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-[#2563EB]/5 dark:bg-[#2563EB]/10 rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500" />
                 
@@ -196,7 +196,6 @@ export default function StudentDashboard() {
                 
                 <div className="mt-auto pt-3 border-t border-[#BFDBFE]/50 dark:border-white/10">
                   <Link to="/student/space">
-                    {/* 🔴 BUTTON FIXED: PERFECT SIZE */}
                     <Button className="w-full !flex !flex-row !items-center !justify-center !gap-2 !bg-[#2563EB]/10 dark:!bg-[#2563EB]/20 !text-[#2563EB] dark:!text-[#60A5FA] hover:!bg-[#2563EB] hover:!text-white !border-0 !font-bold rounded-lg py-2 text-xs transition-all duration-300">
                       Open Course <PlayCircle className="h-3.5 w-3.5" />
                     </Button>

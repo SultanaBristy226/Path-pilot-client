@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import {
-  Rocket, Sparkles, Brain, MessageSquare, ShieldCheck, ArrowRight,
+  Sparkles, Brain, MessageSquare, ShieldCheck, ArrowRight,
   Moon, Sun, GraduationCap, Code2, Library, Users, Play,
   BookOpen, Menu, X, Github, Twitter, Mail, Linkedin, ChevronRight,
   ChevronLeft, CheckCircle2, TrendingUp, Award,
 } from 'lucide-react';
 import { Button } from '../components/ui.jsx';
 import { useTheme } from '../lib/theme.jsx';
+import Logo from '../components/Logo.jsx';
 
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
@@ -133,6 +134,15 @@ const STYLES = `
 .pp-hero-in { opacity:0; animation: pp-rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
 .pp-stack-in { opacity:0; animation: pp-stack .9s cubic-bezier(.2,.7,.2,1) forwards; }
 
+/* Logo gradient text */
+.pp-logo-grad {
+  background: linear-gradient(100deg,#2563EB,#60A5FA);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.dark .pp-logo-grad {
+  background-image: linear-gradient(100deg,#60A5FA,#BFDBFE);
+}
+
 /* Premium Shimmer Text */
 .pp-grad-text {
   background: linear-gradient(100deg,#BFDBFE 0%,#ffffff 30%,#60A5FA 55%,#BFDBFE 80%);
@@ -160,6 +170,19 @@ const STYLES = `
 .dark .pp-glass {
   background: linear-gradient(135deg, rgba(30,58,138,.4), rgba(15,23,42,.6));
   border: 1px solid rgba(191,219,254,.15);
+}
+
+/* Floating hero cards: solid in light mode (readable over the dark photo), same glass as before in dark mode */
+.pp-float-card {
+  background: rgba(255,255,255,.95);
+  border: 1px solid rgba(191,219,254,.95);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 50px -18px rgba(37,99,235,.45), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.dark .pp-float-card {
+  background: linear-gradient(135deg, rgba(30,58,138,.4), rgba(15,23,42,.6));
+  border: 1px solid rgba(191,219,254,.15);
+  box-shadow: 0 24px 60px -15px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.1);
 }
 
 /* Animated Border Spin */
@@ -232,14 +255,7 @@ export default function Landing() {
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
-            <div className="relative h-10 w-10 rounded-2xl bg-gradient-to-br from-[#60A5FA] via-[#2563EB] to-[#1E3A8A] grid place-items-center text-white shadow-[0_0_30px_-4px_rgba(37,99,235,.6)] group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-              <Rocket className="h-5 w-5" />
-            </div>
-            <span className="font-display font-extrabold text-xl tracking-tight text-[#1E3A8A] dark:text-white">
-              PathPilot
-            </span>
-          </Link>
+          <Logo />
 
           <nav className="hidden lg:flex items-center gap-2">
             {NAV_LINKS.map((l) => (
@@ -321,13 +337,13 @@ export default function Landing() {
 
             <div className="pp-hero-in mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4" style={{ animationDelay: '.55s' }}>
               <Link to="/register">
-                <Button size="lg" className="pp-btn-primary group !bg-gradient-to-r !from-[#2563EB] !to-[#1E3A8A] dark:!from-[#60A5FA] dark:!to-[#2563EB] !text-white !font-extrabold !border-0 shadow-[0_10px_40px_-8px_rgba(37,99,235,.5)] hover:-translate-y-1 hover:shadow-[0_18px_50px_-8px_rgba(37,99,235,.7)] transition-all duration-300 rounded-full px-8 py-4 text-base">
-                  Get Started <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                <Button size="lg" className="!flex !flex-row !items-center !justify-center !gap-2 pp-btn-primary group !bg-gradient-to-r !from-[#2563EB] !to-[#1E3A8A] dark:!from-[#60A5FA] dark:!to-[#2563EB] !text-white !font-extrabold !border-0 shadow-[0_10px_40px_-8px_rgba(37,99,235,.5)] hover:-translate-y-1 hover:shadow-[0_18px_50px_-8px_rgba(37,99,235,.7)] transition-all duration-300 rounded-full px-8 py-4 text-base">
+                  Get Started <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
               <Link to="/login">
-                <Button size="lg" className="pp-glass !text-[#1E3A8A] dark:!text-white rounded-full px-8 py-4 text-base hover:!bg-white/50 dark:hover:!bg-white/10 hover:-translate-y-1 transition-all duration-300 font-bold">
-                  <Play className="h-5 w-5 mr-2" /> Watch Demo
+                <Button size="lg" className="!flex !flex-row !items-center !justify-center !gap-2 pp-glass !text-[#1E3A8A] dark:!text-white rounded-full px-8 py-4 text-base hover:!bg-white/50 dark:hover:!bg-white/10 hover:-translate-y-1 transition-all duration-300 font-bold">
+                  <Play className="h-5 w-5" /> Watch Demo
                 </Button>
               </Link>
             </div>
@@ -354,7 +370,7 @@ export default function Landing() {
                     <div key={i} className={`absolute inset-0 transition-all duration-[900ms] ease-out ${i === slide ? 'opacity-100 scale-100' : 'opacity-0 scale-110'}`}>
                       <img src={s.image} alt={s.title} className="w-full h-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#1E3A8A]/40 to-transparent" />
-                      <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
+                      <div className="absolute bottom-0 left-0 right-0 p-8 pb-24 text-white">
                         <span className="pp-glass inline-block rounded-full px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white mb-4">{s.tag}</span>
                         <h3 className="font-display text-3xl font-extrabold leading-tight">{s.title}</h3>
                         <p className="text-base text-white/80 mt-2">{s.subtitle}</p>
@@ -374,7 +390,7 @@ export default function Landing() {
               </div>
             </div>
 
-            <div className="pp-float pp-glass absolute -bottom-8 -left-4 sm:-left-10 rounded-2xl p-5 w-64">
+            <div className="pp-float pp-float-card absolute -bottom-8 -left-4 sm:-left-10 rounded-2xl p-5 w-64">
               <div className="flex items-center gap-3 mb-2">
                 <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-[#60A5FA] to-[#1E3A8A] ring-1 ring-white/30 grid place-items-center text-white"><MessageSquare className="h-4 w-4" /></div>
                 <p className="text-sm font-bold text-[#1E3A8A] dark:text-white">AI Tutor</p>
@@ -383,7 +399,7 @@ export default function Landing() {
               <p className="text-xs text-[#1E3A8A]/80 dark:text-[#BFDBFE]/90 leading-relaxed font-medium">"Explain recursion with a real example"</p>
             </div>
 
-            <div className="pp-float2 pp-glass absolute -top-6 -right-3 sm:-right-6 rounded-2xl p-4 w-48">
+            <div className="pp-float2 pp-float-card absolute -top-6 -right-3 sm:-right-6 rounded-2xl p-4 w-48">
               <div className="flex items-center gap-1.5 mb-1.5"><TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-300" /><p className="text-[10px] uppercase tracking-widest text-[#1E3A8A]/60 dark:text-[#BFDBFE]/70 font-bold">Streak</p></div>
               <p className="text-2xl font-extrabold text-[#1E3A8A] dark:text-white">12 days</p>
               <div className="mt-2 h-1 rounded-full bg-[#2563EB]/20 overflow-hidden"><div className="h-full w-[78%] rounded-full bg-gradient-to-r from-[#2563EB] to-[#60A5FA]" /></div>
@@ -545,10 +561,7 @@ export default function Landing() {
         <div className="mx-auto max-w-7xl px-6 py-16">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
             <div className="lg:col-span-2">
-              <Link to="/" className="flex items-center gap-3 mb-6">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-[#60A5FA] via-[#2563EB] to-[#1E3A8A] grid place-items-center text-white shadow-[0_0_20px_-4px_rgba(37,99,235,.6)]"><Rocket className="h-5 w-5" /></div>
-                <span className="font-display font-extrabold text-xl tracking-tight text-[#1E3A8A] dark:text-white">PathPilot</span>
-              </Link>
+              <div className="mb-6"><Logo /></div>
               <p className="text-base text-[#1E3A8A]/60 dark:text-[#BFDBFE]/60 max-w-xs leading-relaxed font-medium mb-8">Your Learning Journey, Your Own Path. The complete university learning ecosystem.</p>
               <div className="flex items-center gap-3">
                 {[{ Icon: Github, label: 'GitHub' }, { Icon: Twitter, label: 'Twitter' }, { Icon: Linkedin, label: 'LinkedIn' }, { Icon: Mail, label: 'Email' }].map(({ Icon, label }) => (
