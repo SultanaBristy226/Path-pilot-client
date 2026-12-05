@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, BookOpen, Brain, MessageSquare, Users, BarChart3, PlusCircle,
-  ChevronRight, ChevronDown, Sun, Moon, LogOut, Menu, X,
+  ChevronRight, ChevronDown, Sun, Moon, LogOut, Menu, X, ClipboardCheck, Network, Milestone,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
 import { useTheme } from '../lib/theme.jsx';
@@ -11,7 +11,10 @@ import Logo from './Logo.jsx';
 const NAV = {
   student: [
     { to: '/student', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: '/student/diagnostic', label: 'Diagnostic', icon: ClipboardCheck },
     { to: '/student/space', label: 'Learning Space', icon: BookOpen },
+    { to: '/student/map', label: 'Knowledge Map', icon: Network },
+    { to: '/student/roadmap', label: 'My Roadmap', icon: Milestone },
     { to: '/student/quiz', label: 'Practice Quiz', icon: Brain },
     { to: '/student/tutor', label: 'AI Tutor', icon: MessageSquare },
     { to: '/student/groups', label: 'Group Study', icon: Users },
