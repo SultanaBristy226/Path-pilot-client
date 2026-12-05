@@ -12,6 +12,7 @@ import StudentDashboard from './pages/student/Dashboard.jsx';
 import Diagnostic from './pages/student/Diagnostic.jsx';
 import KnowledgeMap from './pages/student/KnowledgeMap.jsx';
 import MyRoadmap from './pages/student/MyRoadmap.jsx';
+import CodeMentor from './pages/student/CodeMentor.jsx';
 import Space from './pages/student/Space.jsx';
 import Quiz from './pages/student/Quiz.jsx';
 import Tutor from './pages/student/Tutor.jsx';
@@ -89,6 +90,11 @@ export default function App() {
       <Route
         path="/student/roadmap"
         element={<Guard role="student"><MyRoadmap /></Guard>}
+      />
+
+      <Route
+        path="/student/mentor"
+        element={<Guard role="student"><CodeMentor /></Guard>}
       />
 
       <Route
